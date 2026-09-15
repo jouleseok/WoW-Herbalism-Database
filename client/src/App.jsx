@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
+import leafImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import HerbForm from './components/HerbForm/HerbForm.jsx'
 import './App.css'
 
 function App() {
@@ -11,23 +12,18 @@ function App() {
     <>
       <section id="center">
         <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
+          <img src={leafImg} className="base" width="250" alt="" />
+          {/* <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+          <img src={viteLogo} className="vite" alt="Vite logo" /> */}
         </div>
         <div>
-          <h1>Get started</h1>
+          <h1>Herbitte</h1>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            Welcome to Herbitte, a World of Warcraft Classic database for herbs and their associated alchemy products. <br />
+            Created by Bibitte-Whitemane, 2026.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
       </section>
 
       <div className="ticks"></div>
@@ -37,8 +33,9 @@ function App() {
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#documentation-icon"></use>
           </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+          <h2>Herbs</h2>
+          <p>Search for a herb by name to find all it's associated info. </p>
+          < HerbForm />
           <ul>
             <li>
               <a href="https://vite.dev/" target="_blank">

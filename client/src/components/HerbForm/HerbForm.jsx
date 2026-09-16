@@ -64,7 +64,7 @@ function HerbForm() {
       
       {isLoading && <p>Loading results...</p>}
 
-      {/* Results List */}
+    {/* Results List */}
       {!isLoading && !error && results && (
         <div>
           {results.length > 0 ? (

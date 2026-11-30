@@ -21,7 +21,7 @@ function App() {
           <h1>Herbitte</h1>
           <p>
             Welcome to Herbitte, a World of Warcraft Classic database for herbs and their associated alchemy products. <br />
-            Created by Bibitte-Whitemane, 2026.
+            Created by Bibitte-Whitemane on the Whitemane Era server cluster, 2026.
           </p>
         </div>
       </section>

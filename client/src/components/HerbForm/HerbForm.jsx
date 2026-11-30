@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { IoIosArrowForward } from 'react-icons/io';
 
+const cellStyle = { borderBottom: '1px solid #ccc', padding: '8px 12px', textAlign: 'left' };
+
 function HerbForm() {
   // state management
   const [herb, setHerb] = useState("");
@@ -64,18 +66,29 @@ function HerbForm() {
       
       {isLoading && <p>Loading results...</p>}
 
-    {/* Results List */}
+    {/* Results Table */}
       {!isLoading && !error && results && (
-        <div>
+        <div style={{ overflowX: 'auto' }}>
           {results.length > 0 ? (
-            <ul style={{ listStyleType: 'none', padding: 0 }}>
-              {results.map((item) => (
-                <li key={item.id} style={{ borderBottom: '1px solid #ccc', padding: '10px 0' }}>
-                  <h3>{item.name}</h3>
-                  <p>Skill required: {item.skill}</p>
-                </li>
-              ))}
-            </ul>
+            <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '10px' }}>
+              <thead>
+                <tr>
+                  <th style={cellStyle}>Name</th>
+                  <th style={cellStyle}>Node</th>
+                  <th style={cellStyle}>Skill required</th>
+                </tr>
+              </thead>
+              <tbody>
+                {results.map((item) => (
+                  <tr key={item.node}>
+                    {/* want item.name to be a URI to the herb info page */}
+                    <td style={cellStyle}><b>{item.name}</b></td>
+                    <td style={cellStyle}>{item.node}</td>
+                    <td style={cellStyle}>{item.skill}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           ) : (
             // Only show "No results found" if a search has been executed and returned empty
             results !== null && <p>No results found.</p>

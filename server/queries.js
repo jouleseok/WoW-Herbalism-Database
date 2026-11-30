@@ -19,7 +19,13 @@ const getHerbReagentsByName = async (data) => {
     const nameQuery = data.name;
     console.log(data.name);
     try {
-        const herbs = await db.any('SELECT * FROM HERB_REAGENTS WHERE herb_name ILIKE $1', [`${nameQuery}%`]);
+        const herbs = await db.any(`
+            SELECT g.herb_reagent, h.node_name,  h.herb_skill_req FROM 
+            HERB_NODES AS h
+            JOIN GATHERED_FROM AS g
+            ON h.node_name = g.herb_node
+            WHERE g.herb_reagent ILIKE $1
+        `, [`${nameQuery}%`]);
         console.log('herbs:');
         console.log(herbs);
         return herbs;

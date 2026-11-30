@@ -32,13 +32,19 @@ async function(req, res, next){
     }
 
 
-    const result = await db.getHerbReagentsByName(data);
-    if(!result) {
+    const dbResult = await db.getHerbReagentsByName(data);
+    if(!dbResult) {
         res.status(400).json({error:"Error executing database query"});
-    } else if(result.length === 0) {
+    } else if(dbResult.length === 0) {
         res.status(200).json({"result": []});
     } else {
         console.log('/api/herb response: sending JSON representation of search results');
+        
+        const result = [];
+        for(const r of dbResult) { // g.herb_reagent, h.node_name,  h.herb_skill_req
+            result.push({node: r.node_name, name: r.herb_reagent, skill: r.herb_skill_req}); // need to fix skill here
+        }
+
         res.status(200).json({"result": result});
     }
 

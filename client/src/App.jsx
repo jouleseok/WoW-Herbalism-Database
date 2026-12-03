@@ -2,8 +2,10 @@ import { useState } from 'react'
 import leafImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
-import HerbForm from './components/HerbForm/HerbForm.jsx'
 import './App.css'
+
+import HerbForm from './components/HerbForm/HerbForm.jsx'
+import SkillForm from './components/SkillForm/SkillForm.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -33,8 +35,7 @@ function App() {
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#documentation-icon"></use>
           </svg>
-          <h2>Herbs</h2>
-          <p>Search for a herb by name to find all it's associated info. </p>
+          <h2>Search by Name</h2>
           < HerbForm />
           <ul>
             <li>
@@ -55,8 +56,10 @@ function App() {
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#social-icon"></use>
           </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
+          <h2>Search by Skill</h2>
+          <p>Enter your current skill to see what herbs you can gather.</p>
+          <SkillForm />
+
           <ul>
             <li>
               <a href="https://github.com/vitejs/vite" target="_blank">

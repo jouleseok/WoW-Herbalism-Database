@@ -31,7 +31,6 @@ async function(req, res, next){
         console.log(data);
     }
 
-
     const dbResult = await db.getHerbReagentsByName(data);
     if(!dbResult) {
         res.status(400).json({error:"Error executing database query"});
@@ -52,6 +51,39 @@ async function(req, res, next){
 
     // console.log("Sending placeholder response");
     // res.status(200).json({"result": [{id: 1, name: "kingsblood", skill: 100}, {id: 2, name: "gromsblood", skill: 200}]});
+}
+);
+
+app.get('/api/skill',
+    query("skill").trim().notEmpty().isInt({min: 0}).toInt().withMessage("Skill must be a non-negative integer"),
+async function(req, res, next){
+    let vResult = validationResult(req);
+    let data = {};
+    if(!vResult.isEmpty()) {
+        console.log(vResult.array());
+        res.status(400).json({error: "Skill must be a non-negative integer"});
+        return;
+    }else {
+        data = matchedData(req, { includeOptionals: true });
+        console.log("data:");
+        console.log(data);
+    }
+
+    const dbResult = await db.getHerbNodesbySkill(data);
+    if(!dbResult) {
+        res.status(400).json({error:"Error executing database query"});
+    } else if(dbResult.length === 0) {
+        res.status(200).json({"result": []});
+    } else {
+        console.log('/api/skill response: sending JSON representation of search results');
+
+        const result = [];
+        for(const r of dbResult) { // g.herb_reagent, h.node_name,  h.herb_skill_req
+            result.push({node: r.node_name, name: r.herb_reagent, skill: r.herb_skill_req});
+        }
+
+        res.status(200).json({"result": result});
+    }
 }
 );
 

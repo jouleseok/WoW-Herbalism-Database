@@ -35,6 +35,27 @@ const getHerbReagentsByName = async (data) => {
     }
 }
 
+const getHerbNodesbySkill = async (data) => {
+    const skillQuery = Number(data.skill);
+    console.log(data.skill);
+    try {
+        const herbs = await db.any(`
+            SELECT g.herb_reagent, h.node_name,  h.herb_skill_req FROM
+            HERB_NODES AS h
+            JOIN GATHERED_FROM AS g
+            ON h.node_name = g.herb_node
+            WHERE h.herb_skill_req <= $1
+        `, [skillQuery]);
+        console.log('herbs:');
+        console.log(herbs);
+        return herbs;
+    } catch(e) {
+        console.log("ERROR selecting from database in getHerbNodesbySkill:", e);
+        return null;
+    }
+}
+
 export {
-    getHerbReagentsByName
+    getHerbReagentsByName,
+    getHerbNodesbySkill
 }
